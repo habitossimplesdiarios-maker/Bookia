@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8C4A5B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bookia" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Bookia</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="welcomeScreen" class="welcome-screen hidden" aria-labelledby="welcomeTitle">
+      <div class="welcome-card">
+        <div class="brand-mark" aria-hidden="true">📚</div>
+        <h1 id="welcomeTitle">Bienvenido a Bookia</h1>
+        <p>Tu biblioteca, tus notas y tu progreso lector en un solo lugar.</p>
+        <label for="userName">¿Cómo te llamás?</label>
+        <input id="userName" type="text" maxlength="40" placeholder="Escribí tu nombre" />
+        <button id="startBtn" class="btn primary">Comenzar</button>
+      </div>
+    </section>
+
+    <main id="mainApp" class="hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BOOKIA</p>
+          <h1 id="screenTitle">Inicio</h1>
+        </div>
+        <button id="settingsBtn" class="icon-btn" aria-label="Abrir configuración">⚙️</button>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="content" class="content"></div>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <button data-screen="home" class="nav-btn active"><span>⌂</span><small>Inicio</small></button>
+        <button data-screen="library" class="nav-btn"><span>📚</span><small>Biblioteca</small></button>
+        <button data-screen="journal" class="nav-btn"><span>✍️</span><small>Diario</small></button>
+        <button data-screen="progress" class="nav-btn"><span>📈</span><small>Progreso</small></button>
+      </nav>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"><div id="modalBody"></div></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
